@@ -1,0 +1,8 @@
+# local only: the copy for drag-and-drop hosting, old design options, unused photos, editor settings
+tankbad-upload/
+logo-options.html
+photos/founder.png
+photos/hafizpet-highrises.jpg
+.claude/
+Thumbs.db
+desktop.ini
