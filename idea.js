@@ -367,7 +367,7 @@ const card = cap => $(`#phBody .pk[data-l="${cap}"]`);
 function bump(cap) { const e = card(cap); if (!e) return; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
 function burst() {                                     // a splash of water drops
   if (X.reduce) return;
-  const b = document.createElement('div'); b.className = 'splash'; b.setAttribute('aria-hidden', 'true');
+  const b = document.createElement('div'); b.className = 'ph-drops'; b.setAttribute('aria-hidden', 'true');
   b.innerHTML = Array.from({ length: 18 }, (_, i) => { const a = -Math.PI * (.08 + .84 * i / 17) + rnd(-.1, .1), r = rnd(70, 150); return `<i style="--x:${(Math.cos(a) * r).toFixed()}px;--y:${(Math.sin(a) * r).toFixed()}px;--s:${rnd(.5, 1.25).toFixed(2)};--d:${rnd(0, .12).toFixed(2)}s">${DROP}</i>`; }).join('');
   ($('#phBody .pa-scene') || $('#phBody')).appendChild(b); setTimeout(() => b.remove(), 1500);
 }

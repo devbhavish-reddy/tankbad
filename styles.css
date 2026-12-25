@@ -588,7 +588,7 @@ body[data-view=book] .foot{display:none}
   .stop:nth-child(even) figure{order:0}
   .stop:nth-child(even) .stop-copy{text-align:left;justify-self:start}
   .stop:nth-child(even) .stop-copy p{margin-left:0}
-  .hline-head{text-align:left;margin-bottom:40px}
+  .hline-head{text-align:left;margin-bottom:40px}.hline-head .muted-p{margin:0}
 }
 
 @media (prefers-reduced-motion:reduce){.film{height:auto}.film-stick{position:relative;height:70vh}.stop{opacity:1;transform:none}}
@@ -665,7 +665,8 @@ body[data-view=book] .foot{display:none}
   background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(86,200,236,.25) 55%,rgba(39,110,241,.08));
   box-shadow:inset 0 0 0 1px rgba(86,200,236,.35);animation:bubble var(--t,14s) linear infinite;animation-delay:var(--d,0s);left:var(--x,50%)}
 @keyframes bubble{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.9}50%{transform:translateY(-60vh) translateX(18px)}100%{transform:translateY(-130vh) translateX(-12px);opacity:0}}
-@media (max-width:860px){.hline-track{margin-left:0;width:8px}.stop-dot{left:22px}}
+/* on phones the dots and the tanker sit exactly on the line (its middle is 22px in) */
+@media (max-width:860px){.hline-track{margin-left:0;width:8px}.stop-dot{left:calc(22px - clamp(20px,4vw,48px))}.hline-truck{left:50%;width:52px}}
 @media (prefers-reduced-motion:reduce){.hline-fill,.hline-fill::after,.hline .bubbles i,.stop-end figure::after{animation:none}}
 
 /* date strip scrolls inside itself instead of widening the booking form */
@@ -899,10 +900,10 @@ body[data-view=idea] .foot{display:block}
 .fd-list .busy{opacity:.45;box-shadow:inset 0 0 0 1px #DCE4E9}.fd-list .busy b{text-decoration:line-through;text-decoration-thickness:2px}
 .fd-list .yes{background:#000;color:#fff;box-shadow:0 3px 0 #1C9CC4;animation:pkbump .5s cubic-bezier(.3,1.6,.5,1)}.fd-list .yes small{color:#fff}
 .ph-body.yes h3{animation:phpop .45s cubic-bezier(.3,1.7,.5,1)}
-.splash{position:absolute;left:50%;top:58%;z-index:4;pointer-events:none}
-.splash i{position:absolute;width:22px;height:22px;margin:-11px;opacity:0;animation:splash 1.1s var(--d) cubic-bezier(.15,.7,.4,1) both}
-.splash svg{width:100%;height:100%;fill:#38C6EE;stroke:#fff;stroke-width:1.5}
-@keyframes splash{0%{opacity:1;transform:scale(.2)}55%{opacity:1;transform:translate(var(--x),var(--y)) scale(var(--s))}100%{opacity:0;transform:translate(calc(var(--x)*1.15),calc(var(--y) + 90px)) scale(var(--s))}}
+.ph-drops{position:absolute;left:50%;top:58%;z-index:4;pointer-events:none}
+.ph-drops i{position:absolute;width:22px;height:22px;margin:-11px;opacity:0;animation:phdrops 1.1s var(--d) cubic-bezier(.15,.7,.4,1) both}
+.ph-drops svg{width:100%;height:100%;fill:#38C6EE;stroke:#fff;stroke-width:1.5}
+@keyframes phdrops{0%{opacity:1;transform:scale(.2)}55%{opacity:1;transform:translate(var(--x),var(--y)) scale(var(--s))}100%{opacity:0;transform:translate(calc(var(--x)*1.15),calc(var(--y) + 90px)) scale(var(--s))}}
 
 .pa-who{flex:none;padding:0 0 12px}
 .pa-who .pa-scene{margin-bottom:12px}

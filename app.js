@@ -318,7 +318,7 @@ function initShare() {
 let ideaLoad;
 function initIdea() {
   if (ideaLoad) { ideaLoad.then(() => TankbadIdea.resume()).catch(() => {}); return; }
-  ideaLoad = Promise.all([loadRoads(), addScript('idea.js?v=12')]).then(() => TankbadIdea.start({
+  ideaLoad = Promise.all([loadRoads(), addScript('idea.js?v=13')]).then(() => TankbadIdea.start({
     loadGL, style: tankbadStyle, reduce, photo: CONFIG.ozonePhotos[0], isOn: () => current === 'idea',
     price: l => inr(SIZES.find(s => s.litres === l).price),
   }));
